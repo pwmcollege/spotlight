@@ -1,41 +1,41 @@
 challenges:
 - import:
-    dojo: asuhc~28963ed5
-    module: meeting-1
-    challenge: challenge-3
-- import:
-    dojo: thaw~84f102b7
-    module: thaw
-    challenge: thaw2
+    dojo: x86-exploitation~a6fb34db
+    module: elf32-rop
+    challenge: clean-up-time
 - import:
     dojo: westworld~d30d9828
     module: westworld
-    challenge: bossfmt-revenge
+    challenge: bossfmt
 - import:
-    dojo: windows-warzone
-    module: windows-crash-course
-    challenge: level-6
+    dojo: pwnteras~f25dff24
+    module: escape-room-crash-course
+    challenge: codecs-b64
 - import:
-    dojo: tyler~93cea8a8
-    module: rev
-    challenge: shift-cipher-2
+    dojo: linux-lunacy~9b739db1
+    module: fds
+    challenge: wd
 - import:
-    dojo: intro-forensics~a7d1dc3d
-    module: intro
-    challenge: xxd
+    dojo: quarterly-quiz
+    module: v8-exploitation
+    challenge: level-9
 - import:
-    dojo: pwntools~9b09c9dc
-    module: pwntools
-    challenge: level-3-0
+    dojo: intro-re-pwn~5933fc84
+    module: assembly
+    challenge: endianness
 - import:
-    dojo: lord-of-osint~9e1a1da1
-    module: geosint
-    challenge: sapline
+    dojo: rii-router-dojo~ae00dd3a
+    module: challenges
+    challenge: emulating
 - import:
-    dojo: web-security~f98637a0
-    module: cross-site-scripting
-    challenge: reflect-log
+    dojo: cryptomania
+    module: lattice
+    challenge: level1
 - import:
-    dojo: kernel-exercise-collection~433e348b
-    module: makeway
-    challenge: wall-rose
+    dojo: rehosting~fbf8a0a3
+    module: module-plugins
+    challenge: libinject-nvram
+- import:
+    dojo: az-ctf-2025~6fbdc1d4
+    module: azctf-pwn
+    challenge: pi-jail
