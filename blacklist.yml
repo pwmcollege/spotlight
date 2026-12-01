@@ -1,10 +1,15 @@
 blacklist:
-  - dojo: demo-dojo
-  - dojo: example
-  - dojo: robwaz-dojo~289c5b68
+  - dojo: computing-101-fr~664d9e66
   - dojo: cyberguard-ethical-hacking~10ef1c63
+  - dojo: demo-dojo
+  - dojo: dsu-cyber-camp~aad191b4
+  - dojo: example
+  - dojo: fundamentals-fr~a70d2608
   - dojo: gca-ctf~8018193d
   - dojo: honors-dojo~28e0e34e
   - dojo: honors-dojo~9d345510
   - dojo: imattasdojo~894900d9
+  - dojo: program-security-fr~285013f9
+  - dojo: robwaz-dojo~289c5b68
   - dojo: welcome
+  - dojo: windows-warzone
