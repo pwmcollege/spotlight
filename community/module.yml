@@ -2,40 +2,40 @@ challenges:
 - import:
     dojo: x86-exploitation~a6fb34db
     module: elf32-rop
-    challenge: clean-up-time
+    challenge: double-or-nothing
 - import:
-    dojo: westworld~d30d9828
-    module: westworld
-    challenge: bossfmt
+    dojo: adversarial-ml-dojo~3c016843
+    module: model-evasion
+    challenge: baseball
 - import:
-    dojo: pwnteras~f25dff24
-    module: escape-room-crash-course
-    challenge: codecs-b64
+    dojo: dos-dojo~c41cb03a
+    module: memory
+    challenge: memory
 - import:
-    dojo: linux-lunacy~9b739db1
-    module: fds
-    challenge: wd
+    dojo: honors-dojo~ef9ed69f
+    module: ci
+    challenge: build-a-binary
 - import:
-    dojo: quarterly-quiz
-    module: v8-exploitation
-    challenge: level-9
+    dojo: kernel-exercise-collection~433e348b
+    module: makeway
+    challenge: ips
 - import:
     dojo: intro-re-pwn~5933fc84
-    module: assembly
-    challenge: endianness
+    module: c-warmup
+    challenge: c-strings
 - import:
-    dojo: rii-router-dojo~ae00dd3a
-    module: challenges
-    challenge: emulating
+    dojo: hanto-dojo~8c1cc454
+    module: pyjail
+    challenge: level2
 - import:
-    dojo: cryptomania
-    module: lattice
-    challenge: level1
+    dojo: academy-ctf-v2~020f0262
+    module: rev
+    challenge: process-o-ban
 - import:
-    dojo: rehosting~fbf8a0a3
-    module: module-plugins
-    challenge: libinject-nvram
+    dojo: intro-to-programming-languages
+    module: 33-proj-pokemud
+    challenge: p33-level-01
 - import:
-    dojo: az-ctf-2025~6fbdc1d4
-    module: azctf-pwn
-    challenge: pi-jail
+    dojo: shell-lin-do
+    module: other
+    challenge: '41'

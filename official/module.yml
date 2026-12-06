@@ -1,41 +1,41 @@
 challenges:
 - import:
-    dojo: software-exploitation
-    module: memory-mastery
-    challenge: level-9-0
-- import:
-    dojo: program-security
-    module: program-security
-    challenge: nosy-neighbor-easy
+    dojo: intro-to-cybersecurity
+    module: integrated-security
+    challenge: secure-chat-3
 - import:
     dojo: linux-luminarium
-    module: users
-    challenge: su-crack
-- import:
-    dojo: computing-101
-    module: introspecting
-    challenge: gdb-stepi
-- import:
-    dojo: intro-to-cybersecurity
-    module: reverse-engineering
-    challenge: cimg-framebuffer-c
-- import:
-    dojo: fundamentals
-    module: program-misuse
-    challenge: more
+    module: globbing
+    challenge: tab-completion-options
 - import:
     dojo: system-security
-    module: system-exploitation
-    challenge: level-6-1
+    module: speculative-execution
+    challenge: babyarch-measuretiming
 - import:
     dojo: software-exploitation
     module: format-string-exploits
-    challenge: level-3-0
+    challenge: level-2-0
 - import:
-    dojo: program-security
-    module: dynamic-allocator-misuse
-    challenge: level-14-1
+    dojo: intro-to-cybersecurity
+    module: integrated-security
+    challenge: web-overflow
 - import:
     dojo: linux-luminarium
-    module: man
-    challenge: help
+    module: chaining
+    challenge: script-else
+- import:
+    dojo: system-security
+    module: system-exploitation
+    challenge: level-4-0
+- import:
+    dojo: software-exploitation
+    module: format-string-exploits
+    challenge: level-7-1
+- import:
+    dojo: intro-to-cybersecurity
+    module: intercepting-communication
+    challenge: level-14
+- import:
+    dojo: linux-luminarium
+    module: permissions
+    challenge: chgrp
