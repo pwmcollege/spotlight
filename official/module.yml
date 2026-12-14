@@ -1,41 +1,41 @@
 challenges:
 - import:
-    dojo: intro-to-cybersecurity
-    module: integrated-security
-    challenge: secure-chat-3
-- import:
     dojo: linux-luminarium
-    module: globbing
-    challenge: tab-completion-options
+    module: chaining
+    challenge: script-if
 - import:
     dojo: system-security
     module: speculative-execution
-    challenge: babyarch-measuretiming
+    challenge: babyarch-speculate
 - import:
     dojo: software-exploitation
-    module: format-string-exploits
-    challenge: level-2-0
+    module: memory-mastery
+    challenge: level-3-0
 - import:
     dojo: intro-to-cybersecurity
-    module: integrated-security
-    challenge: web-overflow
+    module: cryptography
+    challenge: level-4
 - import:
     dojo: linux-luminarium
-    module: chaining
-    challenge: script-else
+    module: globbing
+    challenge: bracket-absolute
 - import:
     dojo: system-security
     module: system-exploitation
-    challenge: level-4-0
+    challenge: level-1-0
 - import:
     dojo: software-exploitation
-    module: format-string-exploits
-    challenge: level-7-1
+    module: file-struct-exploits
+    challenge: level-16
 - import:
     dojo: intro-to-cybersecurity
-    module: intercepting-communication
-    challenge: level-14
+    module: integrated-security
+    challenge: decrypt-overflow-sc-ecb-w
 - import:
     dojo: linux-luminarium
     module: permissions
-    challenge: chgrp
+    challenge: execute
+- import:
+    dojo: system-security
+    module: kernel-security
+    challenge: level-5-1

@@ -1,41 +1,41 @@
 challenges:
 - import:
-    dojo: x86-exploitation~a6fb34db
-    module: elf32-rop
-    challenge: double-or-nothing
-- import:
-    dojo: adversarial-ml-dojo~3c016843
-    module: model-evasion
-    challenge: baseball
-- import:
-    dojo: dos-dojo~c41cb03a
-    module: memory
-    challenge: memory
-- import:
-    dojo: honors-dojo~ef9ed69f
-    module: ci
-    challenge: build-a-binary
-- import:
-    dojo: kernel-exercise-collection~433e348b
-    module: makeway
-    challenge: ips
-- import:
-    dojo: intro-re-pwn~5933fc84
-    module: c-warmup
-    challenge: c-strings
-- import:
-    dojo: hanto-dojo~8c1cc454
-    module: pyjail
-    challenge: level2
-- import:
-    dojo: academy-ctf-v2~020f0262
-    module: rev
-    challenge: process-o-ban
-- import:
     dojo: intro-to-programming-languages
     module: 33-proj-pokemud
-    challenge: p33-level-01
+    challenge: p33-level-03
 - import:
-    dojo: shell-lin-do
-    module: other
-    challenge: '41'
+    dojo: pancake-house~e3289d98
+    module: cheese
+    challenge: return-of-admin-pin
+- import:
+    dojo: hanto-dojo~8c1cc454
+    module: ssti
+    challenge: level2
+- import:
+    dojo: codesprouts~a2cb8d41
+    module: cybersecurity-2026
+    challenge: level-5
+- import:
+    dojo: lord-of-osint~9e1a1da1
+    module: geosint
+    challenge: spring-hollow
+- import:
+    dojo: browser-exploitation~58ea18b0
+    module: 02-builtins
+    challenge: nativity-scene
+- import:
+    dojo: aturt13-dojo~4fac9429
+    module: blindheap
+    challenge: level-2
+- import:
+    dojo: dos-dojo~c41cb03a
+    module: ms-dos
+    challenge: a
+- import:
+    dojo: x86-exploitation~a6fb34db
+    module: elf32-rop
+    challenge: remember-this
+- import:
+    dojo: arm-architecture
+    module: intro-to-arm
+    challenge: jumps
