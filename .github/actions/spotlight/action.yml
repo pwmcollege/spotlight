@@ -1,0 +1,24 @@
+name: Spotlight
+description: Rotate challenges or publish the current Spotlight lineup.
+
+inputs:
+  operation:
+    description: rotate or update
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.14"
+
+    - shell: bash
+      env:
+        OPERATION: ${{ inputs.operation }}
+      run: |
+        : "${DOJO_ID:?Set the DOJO_ID repository variable}"
+        python -m pip install -q -r "$GITHUB_ACTION_PATH/requirements.txt"
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        python "$GITHUB_ACTION_PATH/$OPERATION.py"

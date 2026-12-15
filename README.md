@@ -16,9 +16,11 @@ once both pools run out of new picks.
 | `DOJO_ID` | Destination dojo for rotation, updates, and pruning |
 | `OBFUSCATE_NAME` | Set to `true` to show `?` instead of source names. |
 | `OFFICIAL_COUNT` | Number of official picks |
+| `RETRY_COUNT` | Extra attempts. Defaults to `3`. Set `0` to disable retries. |
 
 Use [blacklist.yml](./blacklist.yml) to exclude duplicate, broken, or unsolvable
-content by dojo, module, or challenge.
+content by dojo, module, or challenge. If the file is missing, Rotate or Update
+creates and commits an empty list.
 
 ## Workflows
 
@@ -28,8 +30,9 @@ content by dojo, module, or challenge.
 3. [Prune Legacy Awards](./.github/workflows/prune.yml) marks outdated awards
    stale after a successful rotation update when automatic pruning is enabled.
 
-Update Dojo retries up to three times. Network errors and server outages keep
-the same lineup. During rotation, Spotlight replaces missing or blocked picks
-and marks confirmed import bans in `blacklist.yml` with `# unimportable`.
-If it cannot identify the rejected pick, it redraws the lineup. If publishing
-fails, it restores the previous lineup and history.
+Rotate and Update share the [Spotlight action](./.github/actions/spotlight/).
+Update keeps the same picks when retrying network or server errors.
+During rotation, it replaces missing or blocked picks and adds confirmed
+import bans to `blacklist.yml`. If it cannot identify the rejected pick, it
+redraws the lineup. If publishing fails, it restores the previous lineup and
+history.
