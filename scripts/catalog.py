@@ -41,7 +41,7 @@ def is_course(dojo):
 @cache
 def modules(dojo):
     return {
-        module["id"]: [challenge["id"] for challenge in module["challenges"]]
+        module["id"]: {c["id"]: c["name"] for c in module["challenges"]}
         for module in catalog(f"dojos/{dojo}/modules", "modules")
     }
 
@@ -112,7 +112,8 @@ def draw(dojos, excluded, count, picks=None):
             if number in excluded or number in picks or slug in slugs:
                 continue
 
-            picks[number] = {"import": ref}
+            name = modules(ref["dojo"])[ref["module"]][slug]
+            picks[number] = {"import": ref, "name": name}
             slugs.add(slug)
             sources.append(source)
             break

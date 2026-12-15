@@ -10,6 +10,7 @@ env:
   ALLOW_COURSE_DOJOS: ${{ vars.ALLOW_COURSE_DOJOS }}
   COMMUNITY_COUNT: ${{ vars.COMMUNITY_COUNT }}
   DOJO_ID: ${{ vars.DOJO_ID }}
+  OBFUSCATE_NAME: ${{ vars.OBFUSCATE_NAME }}
   OFFICIAL_COUNT: ${{ vars.OFFICIAL_COUNT }}
 
 concurrency: rotation

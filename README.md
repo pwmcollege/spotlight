@@ -8,9 +8,11 @@ The Official and Community modules share a history. Challenges can return once b
 
 | Repository variable | Controls |
 | --- | --- |
-| `ALLOW_COURSE_DOJOS` | Whether course dojos are eligible |
-| `AUTO_PRUNE_LEGACY_AWARDS` | Set to `true` to prune after a successful rotation update |
+| `ALLOW_COURSE_DOJOS` | Set to `true` to include course dojos. Defaults to `false`. |
+| `AUTO_PRUNE_LEGACY_AWARDS` | Set to `true` to prune after a successful rotation update. Defaults to `false`. |
 | `COMMUNITY_COUNT` | Number of community picks |
+| `DOJO_ID` | Destination dojo for rotation, updates, and pruning |
+| `OBFUSCATE_NAME` | Set to `true` to show `?` for every challenge. Defaults to the source names. |
 | `OFFICIAL_COUNT` | Number of official picks |
 
 Use [blacklist.yml](./blacklist.yml) to exclude duplicate, broken, or unsolvable content by dojo, module, or challenge.

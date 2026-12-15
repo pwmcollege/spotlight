@@ -57,7 +57,7 @@ def rotate(destination=None, force=False):
     if min(counts.values()) < 0 or not any(counts.values()):
         raise ValueError("Counts must be nonnegative and at least one must be positive")
 
-    allow_course_dojos = os.environ["ALLOW_COURSE_DOJOS"].lower()
+    allow_course_dojos = (os.getenv("ALLOW_COURSE_DOJOS") or "false").lower()
     if allow_course_dojos not in ("true", "false"):
         raise ValueError("ALLOW_COURSE_DOJOS must be true or false")
 
@@ -116,7 +116,12 @@ def rotate(destination=None, force=False):
         history.clear()
         print("Both pools exhausted. Starting a new cycle.")
 
+    obfuscate_name = os.getenv("OBFUSCATE_NAME", "").lower() == "true"
     for pool, challenges in picks.items():
+        if obfuscate_name:
+            for challenge in challenges:
+                challenge["name"] = "?"
+
         directory = Path(pool)
         directory.mkdir(exist_ok=True)
         directory.joinpath("DESCRIPTION.md").write_text(f"{edition}\n")
