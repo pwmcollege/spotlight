@@ -3,39 +3,49 @@ challenges:
     dojo: intro-to-programming-languages
     module: 33-proj-pokemud
     challenge: p33-level-03
+  name: P3.3 Level 03 Remove and Add
 - import:
     dojo: pancake-house~e3289d98
     module: cheese
     challenge: return-of-admin-pin
+  name: Return of the Admin Pin
 - import:
     dojo: hanto-dojo~8c1cc454
     module: ssti
     challenge: level2
+  name: I Dropped My Keys
 - import:
     dojo: codesprouts~a2cb8d41
     module: cybersecurity-2026
     challenge: level-5
+  name: Phishing
 - import:
     dojo: lord-of-osint~9e1a1da1
     module: geosint
     challenge: spring-hollow
+  name: Spring Hollow
 - import:
     dojo: browser-exploitation~58ea18b0
     module: 02-builtins
     challenge: nativity-scene
+  name: S㎩mAndFlags 2020 / Nativity Scene
 - import:
     dojo: aturt13-dojo~4fac9429
     module: blindheap
     challenge: level-2
+  name: level2
 - import:
     dojo: dos-dojo~c41cb03a
     module: ms-dos
     challenge: a
+  name: Reading Floppies
 - import:
     dojo: x86-exploitation~a6fb34db
     module: elf32-rop
     challenge: remember-this
+  name: Remember This?
 - import:
     dojo: arm-architecture
     module: intro-to-arm
     challenge: jumps
+  name: Level13

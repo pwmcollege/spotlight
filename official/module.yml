@@ -3,39 +3,49 @@ challenges:
     dojo: linux-luminarium
     module: chaining
     challenge: script-if
+  name: Scripting with Conditionals
 - import:
     dojo: system-security
     module: speculative-execution
     challenge: babyarch-speculate
+  name: Baby Spectre 5
 - import:
     dojo: software-exploitation
     module: memory-mastery
     challenge: level-3-0
+  name: level3.0
 - import:
     dojo: intro-to-cybersecurity
     module: cryptography
     challenge: level-4
+  name: AES
 - import:
     dojo: linux-luminarium
     module: globbing
     challenge: bracket-absolute
+  name: Matching paths with []
 - import:
     dojo: system-security
     module: system-exploitation
     challenge: level-1-0
+  name: level1.0
 - import:
     dojo: software-exploitation
     module: file-struct-exploits
     challenge: level-16
+  name: level16
 - import:
     dojo: intro-to-cybersecurity
     module: integrated-security
     challenge: decrypt-overflow-sc-ecb-w
+  name: ECB-to-Shellcode (easy)
 - import:
     dojo: linux-luminarium
     module: permissions
     challenge: execute
+  name: Executable Files
 - import:
     dojo: system-security
     module: kernel-security
     challenge: level-5-1
+  name: level5.1
