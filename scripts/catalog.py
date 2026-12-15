@@ -12,6 +12,7 @@ def catalog(path, key):
     response.raise_for_status()
 
     data = response.json()
+
     if not data["success"]:
         raise RuntimeError(data["error"])
 
@@ -25,6 +26,7 @@ def is_course(dojo):
     response = requests.get(
         f"https://pwn.college/pwncollege_api/v1/dojos/{dojo['id']}/course", timeout=30
     )
+
     if (
         response.status_code == 404
         and response.json().get("error") == "This dojo is not a course"
@@ -32,6 +34,7 @@ def is_course(dojo):
         return False
 
     response.raise_for_status()
+
     if not response.json()["success"]:
         raise ValueError(f"Could not check course status for {dojo['id']}")
 
@@ -41,7 +44,9 @@ def is_course(dojo):
 @cache
 def modules(dojo):
     return {
-        module["id"]: {c["id"]: c["name"] for c in module["challenges"]}
+        module["id"]: {
+            challenge["id"]: challenge["name"] for challenge in module["challenges"]
+        }
         for module in catalog(f"dojos/{dojo}/modules", "modules")
     }
 
@@ -50,6 +55,7 @@ def modules(dojo):
 def challenge_ids(dojo, module):
     # The module page exposes the numeric ID shared by every import of a challenge.
     page = requests.get(f"https://pwn.college/{dojo}/{module}/", timeout=30)
+
     if page.status_code in (401, 403, 404):
         return {}
 
@@ -64,18 +70,30 @@ def challenge_ids(dojo, module):
 
 
 def blocked_ids(rule):
-    blocked = set()
     dojo = rule["dojo"]
+
+    if "challenge" in rule:
+        # A previously rejected challenge may have been removed since then.
+        number = challenge_ids(dojo, rule["module"]).get(rule["challenge"])
+
+        if number is None:
+            print(f"Excluded challenge unavailable: {rule}")
+
+            return set()
+
+        return {number}
+
+    blocked = set()
     source = modules(dojo)
     module_ids = [rule["module"]] if "module" in rule else source
 
     for module in module_ids:
-        slugs = [rule["challenge"]] if "challenge" in rule else source[module]
-        if not slugs:
+        if not source[module]:
             continue
 
         ids = challenge_ids(dojo, module)
-        for slug in slugs:
+
+        for slug in source[module]:
             if slug not in ids:
                 raise ValueError(f"Unknown excluded challenge: {dojo}/{module}/{slug}")
 
@@ -86,34 +104,37 @@ def blocked_ids(rule):
 
 def candidates(dojo):
     choices = [
-        (module, slug)
+        (module, slug, name)
         for module, challenges in modules(dojo).items()
-        for slug in challenges
+        for slug, name in challenges.items()
     ]
     random.shuffle(choices)
 
-    for module, slug in choices:
+    for module, slug, name in choices:
         number = challenge_ids(dojo, module).get(slug)
+
         if number is not None:
-            yield number, {"dojo": dojo, "module": module, "challenge": slug}
+            ref = {"dojo": dojo, "module": module, "challenge": slug}
+            yield number, {"import": ref, "name": name}
 
 
-def draw(dojos, excluded, count, picks=None):
+def draw(dojos, excluded, count, picks=None, *, reserved_slugs=()):
     sources = deque(candidates(dojo) for dojo in dojos)
     picks = dict(picks or {})
     slugs = {pick["import"]["challenge"] for pick in picks.values()}
+    slugs.update(reserved_slugs)
 
     # Give each dojo a turn before taking a second pick from any dojo.
     while sources and len(picks) < count:
         source = sources.popleft()
 
-        for number, ref in source:
-            slug = ref["challenge"]
+        for number, pick in source:
+            slug = pick["import"]["challenge"]
+
             if number in excluded or number in picks or slug in slugs:
                 continue
 
-            name = modules(ref["dojo"])[ref["module"]][slug]
-            picks[number] = {"import": ref, "name": name}
+            picks[number] = pick
             slugs.add(slug)
             sources.append(source)
             break
@@ -128,9 +149,11 @@ def load_pools(blacklist, destination, allow_course_dojos, course_dojos):
 
     community_dojos = []
     official_dojos = []
+
     for dojo in dojos:
         source = dojo["id"]
         kind = dojo["type"]
+
         if (
             source == destination
             or source in blocked
@@ -147,6 +170,7 @@ def load_pools(blacklist, destination, allow_course_dojos, course_dojos):
             official_dojos.append(source)
 
     excluded = set().union(*(blocked_ids(rule) for rule in blacklist))
+
     return {"community": community_dojos, "official": official_dojos}, excluded
 
 
@@ -160,6 +184,7 @@ def draw_week(pools, excluded, counts):
         # A challenge shared by both pools may be needed to fill Community.
         community = draw(pools["community"], excluded, counts["community"], community)
         shared = official.keys() & community.keys()
+
         if shared:
             for number in shared:
                 del official[number]

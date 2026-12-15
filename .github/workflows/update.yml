@@ -5,6 +5,8 @@ on:
     paths: [community/**, official/**, history.yml]
   workflow_dispatch:
 
+concurrency: rotation
+
 jobs:
   update:
     if: >-
@@ -13,8 +15,23 @@ jobs:
         github.event.head_commit.author.email == '41898282+github-actions[bot]@users.noreply.github.com'
       )
     runs-on: ubuntu-latest
+    # Correction commits use GITHUB_TOKEN so they don't trigger another update.
+    permissions:
+      contents: write
     steps:
-      - uses: pwncollege/dojo-update@v1
+      - uses: actions/checkout@v7
         with:
-          dojo: ${{ vars.DOJO_ID }}
-          update_code: ${{ secrets.UPDATE_CODE }}
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 2
+
+      - name: Publish the lineup
+        env:
+          ALLOW_COURSE_DOJOS: ${{ vars.ALLOW_COURSE_DOJOS }}
+          DOJO_ID: ${{ vars.DOJO_ID }}
+          OBFUSCATE_NAME: ${{ vars.OBFUSCATE_NAME }}
+          UPDATE_CODE: ${{ secrets.UPDATE_CODE }}
+        run: |
+          python -m pip install -q -r requirements.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python scripts/update.py

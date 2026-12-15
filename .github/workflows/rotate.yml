@@ -2,7 +2,7 @@ name: Rotate Challenges
 
 on:
   schedule:
-    - cron: "21 6 * * 0"
+    - cron: "37 13 * * 0"
       timezone: America/Los_Angeles
   workflow_dispatch:
 

@@ -11,15 +11,18 @@ from catalog import catalog, challenge_ids, draw_week, load_pools
 def read_blacklist():
     config = yaml.safe_load(Path("blacklist.yml").read_text())
     rules = config["blacklist"]
+
     if not isinstance(rules, list):
         raise TypeError("blacklist must be a list")
 
     scopes = ({"dojo"}, {"dojo", "module"}, {"dojo", "module", "challenge"})
+
     for rule in rules:
         if not isinstance(rule, dict) or set(rule) not in scopes:
             raise ValueError(f"Invalid blacklist entry: {rule}")
 
     courses = config.get("course_dojos", [])
+
     if not isinstance(courses, list) or not all(
         isinstance(dojo, str) for dojo in courses
     ):
@@ -37,16 +40,42 @@ def published_modules(destination):
         ]
 
     modules = []
+
     for pool in ("community", "official"):
         path = Path(pool, "module.yml")
-        if path.exists():
-            module = yaml.safe_load(path.read_text())
-            module["id"] = pool
-            module["description"] = path.with_name("DESCRIPTION.md").read_text()
 
-            modules.append(module)
+        if not path.exists():
+            continue
+
+        module = yaml.safe_load(path.read_text())
+        module["id"] = pool
+        module["description"] = path.with_name("DESCRIPTION.md").read_text()
+        modules.append(module)
 
     return modules
+
+
+def selection_pools(destination):
+    allow_course_dojos = (os.getenv("ALLOW_COURSE_DOJOS") or "false").lower()
+
+    if allow_course_dojos not in ("true", "false"):
+        raise ValueError("ALLOW_COURSE_DOJOS must be true or false")
+
+    blacklist, course_dojos = read_blacklist()
+
+    return load_pools(
+        blacklist, destination, allow_course_dojos == "true", course_dojos
+    )
+
+
+def write_challenges(pool, challenges):
+    if os.getenv("OBFUSCATE_NAME", "").lower() == "true":
+        for challenge in challenges:
+            challenge["name"] = "?"
+
+    Path(pool, "module.yml").write_text(
+        yaml.safe_dump({"challenges": challenges}, sort_keys=False, allow_unicode=True)
+    )
 
 
 def rotate(destination=None, force=False):
@@ -54,15 +83,12 @@ def rotate(destination=None, force=False):
         "community": int(os.environ["COMMUNITY_COUNT"]),
         "official": int(os.environ["OFFICIAL_COUNT"]),
     }
+
     if min(counts.values()) < 0 or not any(counts.values()):
         raise ValueError("Counts must be nonnegative and at least one must be positive")
 
-    allow_course_dojos = (os.getenv("ALLOW_COURSE_DOJOS") or "false").lower()
-    if allow_course_dojos not in ("true", "false"):
-        raise ValueError("ALLOW_COURSE_DOJOS must be true or false")
-
     now = datetime.now(ZoneInfo("America/Los_Angeles"))
-    today = (now - timedelta(hours=6, minutes=21)).date()
+    today = (now - timedelta(hours=13, minutes=37)).date()
     sunday = today - timedelta(days=today.isoweekday() % 7)
     edition = f"Week of {sunday}"
     previous = published_modules(destination)
@@ -75,6 +101,7 @@ def rotate(destination=None, force=False):
         )
     ):
         print(f"{edition} already selected.")
+
         return
 
     path = Path("history.yml")
@@ -92,13 +119,10 @@ def rotate(destination=None, force=False):
                 for ref in refs
             )
 
-    blacklist, course_dojos = read_blacklist()
-    pools, blocked = load_pools(
-        blacklist, destination, allow_course_dojos == "true", course_dojos
-    )
-
+    pools, blocked = selection_pools(destination)
     history.update(published)
     picks = draw_week(pools, blocked | history, counts)
+
     if not any(picks.values()):
         if not history:
             raise ValueError("Both pools are empty and history is blank")
@@ -116,20 +140,11 @@ def rotate(destination=None, force=False):
         history.clear()
         print("Both pools exhausted. Starting a new cycle.")
 
-    obfuscate_name = os.getenv("OBFUSCATE_NAME", "").lower() == "true"
     for pool, challenges in picks.items():
-        if obfuscate_name:
-            for challenge in challenges:
-                challenge["name"] = "?"
-
         directory = Path(pool)
         directory.mkdir(exist_ok=True)
         directory.joinpath("DESCRIPTION.md").write_text(f"{edition}\n")
-        directory.joinpath("module.yml").write_text(
-            yaml.safe_dump(
-                {"challenges": challenges}, sort_keys=False, allow_unicode=True
-            )
-        )
+        write_challenges(pool, challenges)
 
     path.write_text(yaml.safe_dump(sorted(history)))
 
